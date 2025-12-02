@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Outcome Predictor</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; text-align: center; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: rgb(218, 226, 255); padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .result { margin-top: 20px; padding: 15px; color: white; font-weight: bold; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Health Predictor</h1>
+    <div class="container">
+        <form action="/predict" method="POST">
+            {% if feature_names %}
+                {% for feature in feature_names %}
+                    <label style="display:block; text-align:left; font-weight:bold;">{{ feature }}</label>
+                    <input type="number" step="any" name="{{ feature }}" required>
+                {% endfor %}
+                <button type="submit">Predict</button>
+            {% else %}
+                <p style="color:red;">Error: No features found. Please run health_model_build.py first.</p>
+            {% endif %}
+        </form>
+
+        {% if prediction_text %}
+        <div class="result" style="background-color: {{ result_color }};">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
